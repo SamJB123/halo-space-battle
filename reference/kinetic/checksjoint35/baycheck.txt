@@ -1,0 +1,8 @@
+56.679 m worst loaded radius on the incline. 232286 swept bodies clear by bounds.
+24503 exterior samples at 120.0 Hz. 39323520 broad phase pairs, 7048 detailed overlap tests, 0 strikes.
+Bombing run and breach, mesh -1 conservative clearance 80.33 m
+Bombing run and breach, mesh 5 conservative clearance 655.42 m
+Bombing run and breach, mesh 9 conservative clearance 78.69 m
+Bombing run and breach, mesh 13 conservative clearance 755.09 m
+Bombing run and breach, mesh 22 conservative clearance 80.70 m
+Bombing run and breach, mesh 44 conservative clearance 81.30 m

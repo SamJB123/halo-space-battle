@@ -1,0 +1,11 @@
+Clasp checks over 129 steps. Intersections fore 0, aft 0, transfer bay 0
+Nearest clearance between retreating craft centres 136.8 m
+K12 array 0 local heading 0.977 -0.089 -0.193. Clear
+K12 array 1 local heading 0.977 -0.089 -0.193. Clear
+K12 array 2 local heading 0.977 -0.089 -0.193. Clear
+K12 curve and hot core 0, 0 intersections
+K12 curve and hot core 1, 0 intersections
+K12 curve and hot core 2, 0 intersections
+Tested all 60 firing cells with the lids open.
+3567 near-deck flight samples checked
+0 issues

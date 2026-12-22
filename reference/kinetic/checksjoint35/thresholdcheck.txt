@@ -1,0 +1,3 @@
+631 closed, 277 releasing. Max slip 0.0000 mm. Missed 0, panel contacts 0, recontacts 0.
+Load pad gap 0.0800 mm. Boot level 0.1998 to 0.4982 mm. Deck furniture contacts 0.
+Held through 620 samples before opening. Max wrist deviation 12.42 degrees.

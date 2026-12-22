@@ -1,0 +1,319 @@
+--- 28/production/freefall.hpp
++++ 29/production/freefall.hpp
+@@ -107,7 +107,7 @@
+     }
+     return hand;
+ }
+-inline State ride(float t){
++inline State coast(float t){
+     float q=t-meet,blend=s(q,-.1f,1.63f);
+     State z;
+     // The sternum clears the bomb before the head lifts. The pelvis trails
+@@ -139,7 +139,7 @@
+     }
+     return z;
+ }
+-inline State brace(float t){
++inline State resting(float t){
+     State z;
+     float ready=s(t,233.59,235.33),tense=s(t,235.19,235.86);
+     float start=s(t,235.681,236.096);
+@@ -241,68 +241,236 @@
+     if(p>1-ramp)return 1-(1-p)*(1-p)*.5f/(ramp*(1-ramp));
+     return (p-ramp*.5f)/(1-ramp);
+ }
+-inline State launchMan(float t){
+-    constexpr float push=235.762f;
+-    if(t<=push)return brace(t);
+-    auto now=chargeAt(t);
+-    State aboard=ride(t);
+-    MarkVI::transform(aboard,now);
+-    if(t>=meet)return aboard;
+-    auto target=chargeAt(meet);
+-    State grip=ride(meet);
+-    MarkVI::transform(grip,target);
+-    auto from=brace(push);
+-    float u=airTime(t);
+-    float pitch=turnOver(u,.203);
+-    auto z=MarkVI::tween(from,grip,pitch);
+-    // Tangents in metres per second, scaled by the duration of the jump.
+-    constexpr float dt=Closing::caught-Closing::leap;
+-    V drift=(grip.pelvis.p-from.pelvis.p)/dt;
+-    V away=v(drift.x*1.114,drift.y+3.374,-.511f);
+-    V landing=v(drift.x*.691,drift.y-3.931,3.062f);
+-    z.pelvis.p=MarkVI::mix(from.pelvis.p,grip.pelvis.p,smooth(u))+dt*u*(1-u)*((1-u)*away-u*landing);
+-    z.pelvis.p+=Y*(.31f*sinf(PI*u));
+-    z.chest.p=z.pelvis.p+MarkVI::mix(from.chest.p-from.pelvis.p,grip.chest.p-grip.pelvis.p,pitch);
+-    z.look=MarkVI::interpolate(from.look,grip.look,turnOver(u*1.019f,.169f));
+-    for(int i=0;i<2;i++){
+-        float k=2*i-1;
+-        float reach=turnOver(u*1.017f,i?.124f:.212f);
+-        z.spread[i]=s(u,0,.892);
+-        swingArm(z,i,from,grip,reach,i?.34f:.79f);
+-        float flare=s(u,.429,.77)*s(u,.989,.77);
+-        z.wrist[i].p+=target.b*v(-.049,i?.083f:.102f,k*.131f)*flare;
+-        // Open palm passes outside the spike; start the curl once the
+-        // shaft is between index and thumb. Protect the reach of the arm.
+-        Pose offset=now*ride(meet).wrist[i];
+-        V around=offset.b.inv(z.wrist[i].p-offset.p);
+-        float outside=s(u,.663f,.844f);
+-        float close=s(u,.977f,.849f);
+-        around.z=around.z*(1-outside)+k*(i?.102f:.119f)*close*outside;
+-        around.y*=1-s(u,i?.762f:.804f,.957f);
+-        V goal=offset.b*around+offset.p;
+-        V shoulder=z.shoulder(i);
+-        V side=goal-shoulder;
+-        float limit=.722f-(i?.014f:.042f)*s(u,.367f,.666f)*s(u,.863,.67);
+-        float len=length(side),d=fabsf(len-limit);
+-        float soft=std::max(0.f,.054f-d)*s(u,0,.221);
+-        float extent=std::min(limit,len)-soft*soft/.216f;
+-        z.wrist[i].p=shoulder+side*(extent/len);
+-        z.wrist[i].b=MarkVI::interpolate(z.wrist[i].b,offset.b,s(u,.764f,1));
+-        settleHand(z,i,.58f+.192f*s(u,.291f,.028f)+.251f*s(u,.83,1));
+-        float fold=turnOver(u*(1.027f-.033f*i),.211f);
+-        V go=from.pelvis.b.inv(from.ankle[i].p-from.hip(i));
+-        V end=grip.pelvis.b.inv(grip.ankle[i].p-grip.hip(i));
+-        V lead=swingBetween(go,end,fold,v(-.183,.084,.032*k));
+-        z.ankle[i].p=z.hip(i)+z.pelvis.b*lead;
+-        z.ankle[i].b=MarkVI::interpolate(from.ankle[i].b,grip.ankle[i].b,fold);
+-        z.knee[i]=z.pelvis.b*swingBetween(from.pelvis.b.inv(from.knee[i]),grip.pelvis.b.inv(grip.knee[i]),fold);
++// Lower onto the front leg before unhooking. The pivot moves with
++// the tread of the boot, so the toe stays on the deck as the heel comes up.
++inline State brace(float t){
++    auto z=resting(t);
++    if(t<=234.57f)return z;
++    float gather=s(t,234.57f,235.45f);
++    float load=s(t,235.13f,235.651f);
++    float turn=s(t,235.331f,235.689f);
++    float drive=lin(t,235.639f,235.762f);
++    float extend=drive*drive;
++    float leave=s(t,235.583f,235.778f);
++    V hip=z.pelvis.p+v(-.059f*load+.083f*extend+.039f*leave,
++                       -.111f*load+.159f*extend,-.021f*gather+.079f*turn-.006f*extend);
++    z.chest.p=z.pelvis.p=hip;
++    z.pelvis.b=z.pelvis.b*ry(.092f*load-.217f*leave)*rz(-.169f*load-.096f*extend);
++    z.chest.b=ry(.033f*gather+.165f*turn-.274f*leave)*z.chest.b
++             *rz(-.146f*load-.235f*leave)*rx(-.088f*load+.091f*leave);
++    z.look=z.look*rz(-.118f*gather+.249f*turn-.108f*extend)*ry(-.287f*turn-.171f*leave);
++    for(int i=0;i<2;i++){
++        float lift=i?.369f*extend:.571f*s(t,235.517f,235.796f)+.127f*extend;
++        V tip=v(.2287f,-.1345f,0);
++        auto& foot=z.ankle[i];
++        foot.p+=foot.b*(tip-rz(-lift)*tip);
++        foot.b=foot.b*rz(-lift);
+     }
+-    z=MarkVI::tween(z,aboard,s(u,.957,1));
++    // Leave the rail early enough to swing the left arm. Pull the thumb
++    // clear of the column, then carry the free glove low past the hip.
++    float loose=s(t,235.104f,235.317f);
++    z.open[0]=loose;
++    float off=s(t,235.207f,235.36f);
++    float pass=s(t,235.312f,235.692f);
++    float arc=s(t,235.575f,235.847f);
++    auto &w=z.wrist[0];
++    w.p=grab+w.b*v(0,.0975f,-.0578f)-Z*(.147f*off)+X*(.07f*off);
++    w.p=MarkVI::mix(w.p,z.shoulder(0)+v(-.244f+.387f*arc,-.422f+.329f*arc,-.282f-.176f*arc),pass);
++    w.b=MarkVI::interpolate(w.b,ry(1.02f)*rz(.53f+1.144f*arc)*rx(-.16f),pass);
++    V pull=z.wrist[0].p-z.shoulder(0);
++    float limit=.711f-.029f*leave;
++    z.wrist[0].p=z.shoulder(0)+norm3(pull)*std::min(length(pull),limit);
++    z.elbow[0]+=v(.19f,.558f,-1.118f)*load*(1-.793f*leave);
++    z.elbow[0]=MarkVI::mix(z.elbow[0],v(-.85f,-.34f,-.6f),pass);
++    if(pass>0)settleHand(z,0,.542f+.22f*(1-pass));
++    float carry=s(t,235.481f,235.889f);
++    auto& free=z.wrist[1];
++    V aim=z.shoulder(1)+v(-.085f+.61f*carry,-.546f+.513f*carry,.159f+.033f*turn-.18f*carry);
++    free.p=MarkVI::mix(free.p,aim,gather);
++    free.b=MarkVI::interpolate(free.b,ry(.148f)*rz(.729f+1.279f*carry)*rx(.237f*turn),gather);
++    z.elbow[1]=v(-.8,-1,.56)+v(-.24f,.43f,.146f)*gather;
++    settleHand(z,1,.553f+.074f*(1-gather));
++    return z;
++}
++// The launch is staged on the clock of the closing reel. Frame 2590
++// starts the drive. The elbow is already carrying him at 2598. The free
++// glove is still open at 2604 and then passes behind his swinging legs.
++constexpr float toe=235.762f,firstHold=8.33f,secondHold=17.26f;
++inline float strokeFrame(float t){
++    return t<meet?11.f*airTime(t):11.f+(t-meet)*(30000.f/1001.f);
++}
++inline float strokeClock(float f){
++    return Closing::pilot(Closing::leap+f*(1001.f/30000.f));
++}
++// A nonuniform cubic through authored poses. The same tangent is used
++// on the way into and out of each key, including the free-arm sweep.
++template<class Key,size_t N>
++inline V traceStroke(const Key (&keys)[N],float f,V Key::*field){
++    int j=0;
++    while(j+2<N&&keys[j+1].frame<f)j++;
++    const auto &a=keys[std::max(0,j-1)],&b=keys[j],&c=keys[j+1],&d=keys[std::min(int(N)-1,j+2)];
++    float h=c.frame-b.frame,x=lin(f,b.frame,c.frame);
++    V v0=(c.*field-a.*field)*(h/(c.frame-a.frame));
++    V v1=(d.*field-b.*field)*(h/(d.frame-b.frame));
++    return MarkVI::mix(b.*field,c.*field,smooth(x))+x*(1-x)*((1-x)*v0-x*v1);
++}
++// The near arm arrests his sideways dive. The ribs rotate around it
++// before the belt follows. Both boots drift past the line of travel.
++inline State swingBody(float f){
++    struct Swing {float frame; V hip,torso,belt,farLeg,nearLeg;};
++    const Swing keys[]={
++        {firstHold,{-.186,1.396,1.609},{1.144,-1.457,.379},{1.381,-1.172,.19},{1.22,.082,.433},{1.584,.921,.481}},
++        {10.27f,{-.548,1.389,1.369},{.972,-1.562,.426},{1.238,-1.473,.282},{1.11,-.19,.47},{1.459,.805,.429}},
++        {12.97f,{-.673,1.336,.938},{.669,-1.657,.448},{.921,-1.663,.225},{.97,-.406,.707},{1.332,.512,.552}},
++        {15.51f,{-.579,1.236,.492},{.358,-1.653,.232},{.541,-1.63,.063},{.722,-.259,.936},{1.078,.303,.753}},
++        {secondHold,{-.462,1.216,.127},{.058,-1.572,-.055},{.256,-1.599,-.052},{.381,-.097,.990},{.778,.113,.957}},
++        {19.8f,{-.478,1.169,-.117},{-.184,-1.542,-.131},{-.129,-1.63,-.174},{-.174,.083,.936},{.165,-.095,1}},
++        {23.6f,{-.504,1.165,-.166},{-.246,-1.493,-.082},{-.303,-1.602,-.106},{-.599,.101,.605},{-.211,-.106,.704}},
++        {28.1f,{-.504,1.216,-.071},{-.062,-1.451,.036},{-.119,-1.531,.082},{-.548,.189,.477},{-.176,.159,.446}},
++        {34.6f,{-.448,1.192,.069},{.086,-1.463,.073},{.122,-1.568,.121},{-.094,.193,.592},{.284,.182,.301}},
++        {41.5f,{-.478,1.158,.027},{.019,-1.402,.022},{.079,-1.578,.055},{-.073,.123,.478},{.292,.103,.435}},
++        {53.f,{-.465,1.151,.012},{0,-1.35,.051},{.015,-1.583,.059},{-.187,.072,.413},{.211,.114,.53}}
++    };
++    auto hip=traceStroke(keys,f,&Swing::hip);
++    auto body=traceStroke(keys,f,&Swing::torso);
++    auto belt=traceStroke(keys,f,&Swing::belt);
++    auto frame=[](V p){return ry(p.x)*rz(p.y)*ry(p.z);};
++    State z;
++    z.pelvis={hip,frame(belt)};
++    z.chest={hip+v(.016f,-.019f-.036f*bell(f,18.6f,2.59f),0),frame(body)};
++    float sight=.627f-.166f*bell(f,13.73f,3.72f)+.494f*s(f,19.36f,44.25f);
++    z.look=ry(body.x*.833f)*rz(body.y+sight)*ry(body.z*.32f-.087f)*rx(-body.z*.367f);
+     for(int i=0;i<2;i++){
+-        z.open[i]=(from.open[i]+(1-from.open[i])*s(u,0,.269))*s(u,1,.949-i*.011);
++        float k=2*i-1;
++        z.spread[i]=1;
++        z.elbow[i]=v(-.463f,.123f,.958f*k);
++        if(i)z.elbow[i]+=v(-.351f,-.568f,.107f)*s(f,16.7f,8.f);
++        auto p=traceStroke(keys,f,i?&Swing::nearLeg:&Swing::farLeg);
++        Basis upper=ry(p.x)*rz(-PI*.5f+p.y)*ry(-.123f*k);
++        Basis lower=upper*rz(-p.z);
++        z.knee[i]=upper.x;
++        z.ankle[i]={z.hip(i)-upper.y*MarkVI::thigh-lower.y*MarkVI::shin,
++                    lower*rz(-.576f-.142f*s(f,12,29))*ry(-.112f*k)};
++        z.wrist[i]=graspSpine(z,i);
+     }
+     return z;
+ }
++struct Stroke {float frame;V reach,elbow,forearm,back;};
++// The right hand catches the spine closest to the wall. His left arm
++// clears the helmet before sweeping down onto the opposite spine.
++inline void catchBar(State& z,int i,float f,Pose heading,Pose now){
++    float end=i?firstHold:secondHold;
++    auto grip=swingBody(end);
++    auto key=[&](const State& pose,float at)->Stroke{
++        V d=pose.wrist[i].p-pose.shoulder(i);
++        return {at,d,face(d,pose.elbow[i]).y,pose.wrist[i].b.y,pose.wrist[i].b.z};
++    };
++    auto free=brace(toe);
++    const auto launch=chargeAt(strokeClock(firstHold));
++    MarkVI::transform(free,relative(launch,Pose{}));
++    Stroke leave=key(free,0),arrival=key(grip,end);
++    const Stroke near[]={
++        leave,
++        {1.63f,{.192,-.111,-.419},{.33,-.781,.54},{-.08,-.197,.977},{.988,.065,.162}},
++        {3.57f,{.236,.043,-.501},{-.081,-.85,.39},{-.128,-.257,.95},{.923,-.162,.197}},
++        {5.33f,{.138,-.038,-.534},{-.472,-.584,.35},{-.252,-.173,.953},{.897,-.265,.19}},
++        {6.58f,{-.014,-.248,-.419},{-.651,-.518,.519},{-.599,-.018,.803},{.722,-.36,.543}},
++        {7.54f,{-.052,-.454,-.305},{-.714,-.368,.65},{-.751,.048,.675},{.578,-.40,.716}},
++        arrival
++    };
++    const Stroke far[]={
++        leave,
++        {2.6f,{-.179,.189,-.497},{-.921,-.32,-.114},{-.254,-.327,.881},{.85,-.498,.19}},
++        {4.94f,{-.094,.397,-.473},{-.969,.032,.085},{-.389,-.723,.518},{.808,-.428,.23}},
++        {7.7f,{.149,.549,-.328},{-.885,.355,-.146},{-.616,-.74,.352},{.656,-.314,.68}},
++        {10.18f,{.348,.488,-.207},{-.741,.499,-.234},{-.866,-.438,.224},{.401,-.119,.896}},
++        {12.39f,{.466,.197,-.36},{-.552,.649,-.484},{-.941,-.153,.314},{.302,.12,.94}},
++        {14.9f,{.479,-.17,-.452},{-.552,.596,-.521},{-.814,.279,.463},{.435,.125,.876}},
++        {16.19f,{.392,-.289,-.424},{-.481,.524,-.647},{-.804,.373,.409},{.437,.073,.883}},
++        arrival
++    };
++    auto sample=[&](V Stroke::*field){return i?traceStroke(near,f,field):traceStroke(far,f,field);};
++    V reach=sample(&Stroke::reach);
++    z.wrist[i].p=z.shoulder(i)+heading.b*reach;
++    z.elbow[i]=heading.b*sample(&Stroke::elbow);
++    V y=norm3(sample(&Stroke::forearm)),axis=norm3(cross(y,sample(&Stroke::back)));
++    z.wrist[i].b=heading.b*Basis{axis,y,cross(axis,y)};
++    float stick=s(f,end-(i?.73f:.91f),end);
++    z.wrist[i]=MarkVI::mix(z.wrist[i],now*grip.wrist[i],stick);
++    z.elbow[i]=MarkVI::mix(z.elbow[i],now.b*grip.elbow[i],stick);
++    settleHand(z,i,.565f+.269f*s(f,end-1.54f,end));
++    z.open[i]=s(f,end,end-(i?1.19f:1.34f));
++}
++inline State ride(float t){
++    float f=strokeFrame(t);
++    if(f>=59.f)return coast(t);
++    auto z=swingBody(f);
++    if(f<secondHold){
++        catchBar(z,0,f,{},{});
++    }else if(f>29.f){
++        z=MarkVI::tween(z,coast(t),s(f,29.f,59.f));
++        for(int i=0;i<2;i++)z.wrist[i]=graspSpine(z,i);
++    }
++    return z;
++}
++// Bend and steering are independent. The loaded boot finishes the
++// push while the other leg is already coming up behind the pelvis.
++inline void leaveDeck(State& z,int i,const State& from,const State& to,float u){
++    auto leg=[&](const State& key){
++        V hip=key.hip(i);
++        auto l=MarkVI::solve(hip,key.ankle[i].p,key.knee[i],MarkVI::thigh,MarkVI::shin);
++        V a=norm3(hip-l.mid),b=norm3(l.mid-l.end),side=norm3(cross(b,a));
++        Basis frame{cross(a,side),a,side};
++        float bend=acosf(std::clamp(dot(a,b),-1.f,1.f));
++        return std::make_pair(frame,bend);
++    };
++    auto [a,la]=leg(from);
++    auto [b,lb]=leg(to);
++    float stretch=i?.207f:.116f;
++    float whip=u+stretch*(1-u)*(1-expf(-7.8f*u));
++    auto pose=ry(.13f*sinf(PI*u))*MarkVI::interpolate(a,b,whip);
++    if(i)pose=pose*rz(-.045f*s(u,.426f,.814f)*s(u,1,.846f));
++    float angle=la+(.368f-la)*s(u,-.036f,i?.249f:.349f)+(lb-.368f)*s(u,i?.286f:.338f,1);
++    angle+=(la-.368f)*s(0,-.036f,i?.249f:.349f)*s(u,.248f,0);
++    Basis below=pose*rz(-angle);
++    z.knee[i]=pose.x;
++    auto boot=[](Basis leg,Basis shoe){
++        return Basis{leg.inv(shoe.x),leg.inv(shoe.y),leg.inv(shoe.z)};
++    };
++    Basis fromBoot=boot(a*rz(-la),from.ankle[i].b),toBoot=boot(b*rz(-lb),to.ankle[i].b);
++    z.ankle[i]={z.hip(i)-pose.y*MarkVI::thigh-below.y*MarkVI::shin,
++                below*MarkVI::interpolate(fromBoot,toBoot,s(u,0,.872f))};
++}
++inline State launchMan(float t){
++    if(t<=toe)return brace(t);
++    float f=strokeFrame(t);
++    auto now=chargeAt(t);
++    if(f>=firstHold){
++        auto z=ride(t);
++        MarkVI::transform(z,now);
++        return z;
++    }
++    const auto target=chargeAt(strokeClock(firstHold));
++    State grip=swingBody(firstHold);
++    MarkVI::transform(grip,target);
++    auto from=brace(toe);
++    float u=sat(f/firstHold);
++    constexpr float dt=firstHold*1001.f/30000.f;
++    V away=v(4.573f,5.773f,1.22f);
++    V landing=v(5.56f,1.336f,7.77f);
++    auto z=MarkVI::tween(from,grip,u);
++    z.pelvis.p=MarkVI::mix(from.pelvis.p,grip.pelvis.p,smooth(u))+dt*u*(1-u)*((1-u)*away-u*landing);
++    z.chest.p=z.pelvis.p+MarkVI::mix(from.chest.p-from.pelvis.p,grip.chest.p-grip.pelvis.p,u);
++    z.chest.b=z.chest.b*rz(-.024f*sinf(PI*u));
++    z.pelvis.b=z.pelvis.b*rz(.128f*sinf(PI*u));
++    z.look=MarkVI::interpolate(from.look,grip.look,u)*rz(.141f*sinf(PI*u));
++    for(int i=0;i<2;i++){
++        z.spread[i]=s(u,0,.86f);
++        catchBar(z,i,f,target,now);
++        leaveDeck(z,i,from,grip,u);
++    }
++    return z;
++}
+ inline void release(Battle& a,float t){
+     if(t<225.51)return;
+     auto d=chargeWorld(t);
+@@ -318,3 +486,4 @@
+ }
+ 
+ 
++

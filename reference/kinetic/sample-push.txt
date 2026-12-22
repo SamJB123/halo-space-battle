@@ -1,0 +1,6 @@
+6053 different 2888039 / 2884742 bytes
+6063 different 2896725 / 2885711 bytes
+6067 different 2888563 / 2885870 bytes
+6068 different 2889187 / 2885802 bytes
+6069 different 2891767 / 2885147 bytes
+6070 different 2890223 / 2884173 bytes

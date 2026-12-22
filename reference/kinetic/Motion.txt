@@ -1,0 +1,26 @@
+Edition 28
+Flight between frames 2070 and 2392. Largest speed increase in one frame 37.4601 m/s at 2314
+Peak change in turn over frames 2169 to 2267 was 0.3143 degrees/frame²
+Peak change in turn over frames 2342 to 2391 was 0.4079 degrees/frame²
+Edition 29
+Flight between frames 2070 and 2392. Largest speed increase in one frame -0.2713 m/s at 2288
+Peak change in turn over frames 2169 to 2267 was 0.0202 degrees/frame²
+Peak change in turn over frames 2342 to 2391 was 0.0658 degrees/frame²
+bomb first whole frame beyond the opening 6089.0
+head first whole frame beyond the opening 6096.0
+hip first whole frame beyond the opening 6099.0
+Frame 6003, charge speed  0.000 m/s, height 0.685 m, rail axis -10.098 m
+Frame 6014, charge speed  0.117 m/s, height 0.733 m, rail axis -10.097 m
+Frame 6015, charge speed  0.096 m/s, height 0.736 m, rail axis -10.095 m
+Frame 6040, charge speed  2.658 m/s, height 0.773 m, rail axis  -9.101 m
+Frame 6069, charge speed  6.295 m/s, height 0.952 m, rail axis  -4.594 m
+Frame 6078, charge speed  7.025 m/s, height 1.039 m, rail axis  -2.577 m
+Frame 6081, charge speed  7.223 m/s, height 1.071 m, rail axis  -1.862 m
+Frame 6098, charge speed  8.204 m/s, height 1.277 m, rail axis  +2.488 m
+Frame 6122, charge speed 10.577 m/s, height 1.635 m, rail axis  +9.443 m
+Frame 6142, charge speed 12.780 m/s, height 2.007 m, rail axis +16.536 m
+Frame 6182, charge speed 66.960 m/s, height 3.899 m, rail axis +52.610 m
+Smallest one-frame change in charge speed, running launch through the second grip 0.005887582062618399
+Closest surface along the 26 sampled directions 0.3939 m at 6118.1875
+Peak rate 2.10078 degrees/frame at 6123.375
+Helmet sightline interruptions after reveal 0

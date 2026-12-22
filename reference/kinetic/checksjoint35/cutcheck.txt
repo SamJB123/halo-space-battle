@@ -1,0 +1,2 @@
+14 craft, 480.0 Hz, 44766 arc paths, 4.3799-8.4724 m, minimum cut 0.604 s.
+Peak error at cup 0.0000 mm, station 0.3114 mm. 108651 talon checks, peak slip 0.2184 mm. 21224 sleeve samples. 0 violations.

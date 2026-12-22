@@ -1,0 +1,5 @@
+5954 different 2893285 / 2854234 bytes
+5958 different 2891720 / 2872865 bytes
+5959 different 2892403 / 2872853 bytes
+5960 different 2892968 / 2872032 bytes
+5962 different 2890281 / 2874865 bytes

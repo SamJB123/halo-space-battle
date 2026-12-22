@@ -1,0 +1,4 @@
+Detail 0, 0 blocked segments.
+Detail 1, 0 blocked segments.
+Detail 2, 0 blocked segments.
+280215 segments, 0 obstructions. 38418 moving hardware tests at 240.0 Hz, 0 craft contacts.

@@ -1,0 +1,12 @@
+2340 different 2888797 / 2887652 bytes
+2389 different 2886291 / 2886971 bytes
+2391 different 2887037 / 2884843 bytes
+2393 different 2883686 / 2886236 bytes
+2396 different 2885112 / 2884353 bytes
+2399 different 2885121 / 2885049 bytes
+2400 different 2883048 / 2882014 bytes
+2401 different 2884602 / 2884257 bytes
+2402 different 2883801 / 2883902 bytes
+2403 different 2882020 / 2882595 bytes
+2404 different 2881523 / 2881769 bytes
+2405 different 2881574 / 2881386 bytes

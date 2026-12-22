@@ -1,0 +1,37 @@
+981,201 poses. 449 IDs. 980,243 consecutive pairs, including 5,020 across timeline boundaries.
+Isolated changes, threshold 0.05 m.
+ 2396   79.947 s     1 IDs        0.128–     0.128 m   boarding collar recoil   1000
+ 2409   80.380 s     1 IDs        0.128–     0.128 m   boarding collar recoil   1003
+ 2417   80.647 s     1 IDs        0.118–     0.118 m   boarding collar recoil   1001
+ 2419   80.714 s     1 IDs        0.125–     0.125 m   boarding collar recoil   1001
+ 2430   81.081 s     1 IDs        0.129–     0.129 m   boarding collar recoil   1009
+ 2437   81.315 s     1 IDs        0.126–     0.126 m   boarding collar recoil   1002
+ 2438   81.348 s     1 IDs        0.125–     0.125 m   boarding collar recoil   1012
+ 2440   81.415 s     3 IDs        0.118–     0.128 m   boarding collar recoil   1002,1007,1012
+ 2448   81.682 s     2 IDs        0.117–     0.125 m   boarding collar recoil   1005,1015
+ 2450   81.748 s     1 IDs        0.126–     0.126 m   boarding collar recoil   1005
+ 2451   81.782 s     1 IDs        0.126–     0.126 m   boarding collar recoil   1015
+ 2461   82.115 s     1 IDs        0.128–     0.128 m   boarding collar recoil   1013
+ 2469   82.382 s     1 IDs        0.125–     0.125 m   boarding collar recoil   1016
+ 2471   82.449 s     2 IDs        0.118–     0.129 m   boarding collar recoil   1011,1016
+ 2479   82.716 s     1 IDs        0.128–     0.128 m   boarding collar recoil   1014
+ 2492   83.150 s     1 IDs        0.128–     0.128 m   boarding collar recoil   1017
+ 8490  283.283 s     1 IDs   454340.507–454340.507 m   Earth map, later   76
+ 9095  303.470 s     7 IDs        0.098–     0.277 m   Scarab recoil   1880,1881,1882,1883,1884,1889,1890
+ 9211  307.340 s     1 IDs        0.705–     0.705 m   ground impact   1842
+ 9236  308.175 s     1 IDs        0.845–     0.845 m   ground impact   1825
+Isolated changes, threshold 1 deg-equivalent.
+ 8180  272.939 s     1 IDs        1.184–     1.184 deg-equivalent   helmet brace for landing   104
+ 8490  283.283 s     1 IDs       70.153–    70.153 deg-equivalent   Earth map, later   76
+ 9130  304.638 s     1 IDs        4.510–     4.510 deg-equivalent   lead dropship breakup   1827
+ 9132  304.704 s     2 IDs        3.249–     8.731 deg-equivalent   lead dropship breakup   1825,1845
+ 9133  304.738 s     1 IDs        7.536–     7.536 deg-equivalent   lead dropship breakup   1844
+ 9323  311.077 s     4 IDs        4.979–     4.985 deg-equivalent   barrier impact   1821,1846,1848,1849
+Last and next exposure by ID group, including off-camera poses
+(530, 1729) 76 supplied opening
+(2598, 2728) 338 inside Malta
+(2727, 5778) 1 different charges, same prop slot
+(7291, 7802) 93 inside Day of Jubilation
+(7801, 7939) 1 Chief obscured in the wreck
+0 unclassified changes or gaps
+Full simulated frame coverage: True

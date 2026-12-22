@@ -1,0 +1,11 @@
+film/29-The-Battle-of-Earth-4K.mp4: OK
+film/29-The-Battle-of-Earth-HD.mp4: OK
+film/29-The-Battle-of-Earth-ProRes.mov: OK
+film/29-YouTube-draft.txt: OK
+film/29-Thumbnails/01-Cairo-Stands.jpg: OK
+film/29-Thumbnails/02-Super-MAC.jpg: OK
+film/29-Thumbnails/03-Through-the-Fire.jpg: OK
+film/29a-The-Catch.mp4: OK
+film/29b-The-Boarding.mp4: OK
+reference/kinetic/Source-and-remaster.mp4: OK
+film/29-The-Battle-of-Earth.en.srt: OK

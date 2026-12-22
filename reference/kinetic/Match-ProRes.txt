@@ -1,0 +1,6 @@
+ProRes 7711 unmodified frame pairs or opening samples matched the earlier scan.
+Main animation, frames 1731 through 9329. Black frames 0 identical pairs 0
+1729 to 2497. Picture change at first frame 0.031 and after last 42.152
+5549 to 6462. Picture change at first frame 3.816 and after last 22.098
+8053 to 8182. Picture change at first frame 35.088 and after last 22.153
+Checked 9527 positions in presentation order.

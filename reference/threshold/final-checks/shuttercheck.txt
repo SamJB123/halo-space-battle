@@ -1,0 +1,1 @@
+Swept 15383 sub-intervals. 0 internal steps, 0 inside an exposure.

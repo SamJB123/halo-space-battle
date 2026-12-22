@@ -1,0 +1,6 @@
+build/kinetic/Out-the-Door-yk2.mp4
+near lower casing 6128 108.69 113.4 117.68 16.36 16.85 17.76 17.65   peak step 101.319
+adjacent wing 6134 22.72 21.7 20.72 29.01 31.23 23.64 17.94 17.7 17.39 17.21   peak step 8.288
+build/kinetic/Out-the-Door-sf.mp4
+near lower casing 6128 15.18 15.31 15.56 16.06 16.74 17.54 17.93   peak step 0.799
+adjacent wing 6134 22.74 21.68 20.66 19.76 19.03 18.59 17.99 17.72 17.38 17.17   peak step 1.054

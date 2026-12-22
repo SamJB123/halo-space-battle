@@ -1,0 +1,7 @@
+1729 identical 270545 / 270545 bytes
+1879 different 2875335 / 2875286 bytes
+1880 different 2888852 / 2890067 bytes
+1901 different 2885659 / 2890804 bytes
+1915 different 2886524 / 2887764 bytes
+1928 different 2888314 / 2886416 bytes
+1940 different 2888412 / 2888784 bytes

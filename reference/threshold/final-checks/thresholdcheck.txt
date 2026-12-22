@@ -1,0 +1,2 @@
+413 closed, 107 releasing. Max slip 0.0001 mm. Missed 0, panel contacts 0, recontacts 0.
+Load pad gap 0.0800 mm. Boot level 0.1998 to 0.2001 mm. Deck furniture contacts 0.

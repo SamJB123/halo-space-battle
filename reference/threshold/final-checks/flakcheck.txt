@@ -1,0 +1,13 @@
+Wing 2  burst 5  21.82800s  OK  clear
+Wing 2  burst 4  21.95700s  OK  clear
+Wing 2  burst 3  22.08600s  OK  clear
+Wing 2  burst 2  22.21500s  OK  clear
+Wing 2  burst 1  22.34400s  OK  clear
+Wing 2  burst 0  22.47300s  OK  contact 13, 0.0000 ms from key
+Wing 1  burst 5  23.56000s  OK  clear
+Wing 1  burst 4  23.67400s  OK  clear
+Wing 1  burst 3  23.78800s  OK  clear
+Wing 1  burst 2  23.90200s  OK  clear
+Wing 1  burst 1  24.01600s  OK  clear
+Wing 1  burst 0  24.13000s  OK  contact 10, -0.0003 ms from key
+12 turret shots, 2 contacts, 0 deviations

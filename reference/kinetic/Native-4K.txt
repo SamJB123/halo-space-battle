@@ -1,0 +1,5 @@
+AVFoundation 3840 x 1608, 29.970030 frames/s, 317.884233 s
+Video track 9527 samples, range 0.000000 + 317.884233 s, PTS 0 to 9535526
+PCM range 0 to 15258443 samples, 15258443 samples, 0 discontinuities
+Audio track 14901 samples, range 0.000000 + 317.884229 s, PTS 0 to 15255552
+70 exact picture seeks including the first and final frame.

@@ -1,0 +1,19 @@
+Push from partition        0.2055 mm ( 5)   0.01405 deg ( 4)  0.000000 grip
+Aft grip                   0.0765 mm ( 5)   0.00813 deg ( 9)  0.000000 grip
+Second grip                0.0781 mm ( 8)   0.00551 deg ( 3)  0.000000 grip
+First hand free            0.0201 mm (12)   0.00240 deg (10)  0.000000 grip
+Middle pair                0.0466 mm ( 8)   0.00368 deg ( 9)  0.000000 grip
+Left free                  0.0369 mm (14)   0.00649 deg ( 3)  0.000000 grip
+Left forward               0.0613 mm ( 8)   0.00432 deg (12)  0.000000 grip
+Right free                 0.0274 mm (14)   0.00355 deg (12)  0.000000 grip
+Right forward              0.0381 mm ( 8)   0.00163 deg ( 6)  0.000000 grip
+Carry                      0.0192 mm ( 7)   0.00156 deg ( 7)  0.000000 grip
+Pose clock                 0.1501 mm ( 5)   0.00963 deg ( 9)  0.000000 grip
+Transit to hull            0.0000 mm ( 0)   0.00000 deg ( 0)  0.000000 grip
+Inside gallery             0.0001 mm (11)   0.00001 deg ( 9)  0.000000 grip
+Release rail               0.0019 mm (14)   0.00025 deg ( 9)  0.000000 grip
+Kick from warhead          0.0308 mm ( 5)   0.00449 deg ( 3)  0.000000 grip
+Recovery gear              0.0301 mm (13)   0.00373 deg (13)  0.000000 grip
+Recovery centre            0.0315 mm (13)   0.00356 deg (13)  0.000000 grip
+Boots on bridge            0.0242 mm (15)   0.00124 deg (15)  0.000000 grip
+Discontinuities over tolerance 0

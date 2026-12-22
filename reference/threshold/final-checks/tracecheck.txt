@@ -1,0 +1,1 @@
+6844 frames  623868 poses  max 0.09632m 0.00006°  0 exceptions

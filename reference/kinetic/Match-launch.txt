@@ -1,0 +1,3 @@
+launch frames 5800 through 6177, 378 in total. film/29a-The-Catch.mp4 against build/kinetic/Out-the-Door-sf.mp4.
+Mean absolute luma difference per image at 432 x 180, median, 99th percentile and peak [1.0918 2.4417 2.5303]
+Frames closer to a neighbour 0 largest improvement 0.0

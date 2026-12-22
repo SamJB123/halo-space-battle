@@ -1,0 +1,31 @@
+kinematics  0  91720596  526041419c971c31ab099ef8723f006a8e27265ebbc6213f0fcfbea3cf956587  build/kinetic/brace/build/actors.f32
+detailcheck.py --strict  0  121  4940d97175c6f0d8fee647cd78c3a564ed573fab7cdc47a197b9d984f95c6a46  reference/kinetic/checksjoint35/detailcheck.txt
+pathcheck.py --strict  0  2859  f9c6d7a1ae3e763ce0e23a859b12f3c5d7e7677cde64f0e9b0f2d7a03e89bb5e  reference/kinetic/checksjoint35/pathcheck.txt
+tracecheck  0  64  f93b1004ff554aabaa006c5c27fc7bd681d663830f4439bd9497a071c379ca75  reference/kinetic/checksjoint35/tracecheck.txt
+throughcheck 120  0  318  f0caeba973970e1236820b925adf7a4a11e18a7ddb4d6a216f73cfde7d690f53  reference/kinetic/checksjoint35/throughcheck.txt
+envelopecheck  0  1178  d097a517a45f24e9c4574354fe47ba403e95d68742f158cb5888272b41d80950  reference/kinetic/checksjoint35/envelopecheck.txt
+flightplancheck 14.96 289.49 60  0  35  2d096f594188ab542d99ec80564789ccc47c1766815202eb88a5102efd030176  reference/kinetic/checksjoint35/flightplancheck.txt
+sortiecheck 120  0  50  5f3346a7a10c13efdfe1129c67d7e44195e2d54e4deefe8378c6e378934c0cf8  reference/kinetic/checksjoint35/sortiecheck.txt
+formationcheck 90  0  43  8204f4e4bebb8acf2a31283dac81d16b61ab85c4b3847b679522cbafaf9d5769  reference/kinetic/checksjoint35/formationcheck.txt
+wingcheck 96 283.28  0  92  b4effcbc47daec45e087543a5c0e0985bbc3949509d5e690ade3f082734cb36e  reference/kinetic/checksjoint35/wingcheck.txt
+trackcheck 120  0  83  3cf84115d8ac147b6d8bb5fab916356b25db656c20b1c9c3a8a2613cafaf8b31  reference/kinetic/checksjoint35/trackcheck.txt
+launchcheck 120  0  321  ef2b1ba6da0e7af4ace47a0c20835c0a94fcd20ad038a7b5b667c2aee8449094  reference/kinetic/checksjoint35/launchcheck.txt
+continuity  0  51  3b94dce876c2b416175abb090563e9da9afc8905040e00b497cefbe039d35641  reference/kinetic/checksjoint35/continuity.txt
+flakcheck  0  549  6150af575dfdd2f3b3c28c7948a42bfd05f94c9ab53792301160071aa279e2ec  reference/kinetic/checksjoint35/flakcheck.txt
+transfercheck 240  0  182  2e06820a8af2b9fc84a7919eada4d15d7e22bc0e61150ce2df4643cb9c62d0d6  reference/kinetic/checksjoint35/transfercheck.txt
+cutcheck 480  0  201  cf61018cbbc8866793440974aac9efaf054ffced77029e693beb498bfe79d039  reference/kinetic/checksjoint35/cutcheck.txt
+baycheck 120  0  564  def263d0bce4f9115cdc9ebab9a9759adac6af1fb94e7c37eaa4be6c5ba0436b  reference/kinetic/checksjoint35/baycheck.txt
+flightcheck  0  511  1921c2260f315c5569cb777757a0e7c1e306051105e8b8bbd46609e80f0835f1  reference/kinetic/checksjoint35/flightcheck.txt
+outboundcheck  0  108  a89c842fc273a7fea2ddef0aac793ed77827b74325197e71edc54e4f58dbcb95  reference/kinetic/checksjoint35/outboundcheck.txt
+shuttercheck  0  67  dcc26ecfb15cbb1ff3ca2ebd810dc2cb4116535b0f22aafcd06df15f2723d24c  reference/kinetic/checksjoint35/shuttercheck.txt
+posecheck  0  1401  0eb21b2d6f195b3aee40a352c7704e7a0c6502cd63dbf13dd69cbb698c9f0908  reference/kinetic/checksjoint35/posecheck.txt
+breakupcheck  0  29  25cf031825b96f5393c39849180c3c3ee556fb62b9d11aa4e95dc12598e43a57  reference/kinetic/checksjoint35/breakupcheck.txt
+suitcheck full 9  0  1025  9ea9bfa373e4284171d9d3c8e4b8870ec3dcbd0a7e9ade193193c03dd49e80e2  reference/kinetic/checksjoint35/suitcheck.txt
+payloadcheck  0  635  91b9e5e08ef3841ff0531d07291d4c654724c1e55e7b1dad223acd631fd8b82e  reference/kinetic/checksjoint35/payloadcheck.txt
+thresholdcheck  0  248  293bd4edb20ec7a202b9395d1c07d8cad012e524d7ac00cf354573b2633586b8  reference/kinetic/checksjoint35/thresholdcheck.txt
+thrustcheck  0  116  720c75ac4bea2ef40227e52c6ac40201920d24a1069cf5ed5296f468a30f9f39  reference/kinetic/checksjoint35/thrustcheck.txt
+landingcheck 600  0  341  6d61e1a2a0fa4b8f7830ae723980b750aff330428bf9f1edcabc23ac49b7d375  reference/kinetic/checksjoint35/landingcheck.txt
+gantrycheck  0  162  d3c28947cfe150d836a5cbcf4af7f20f466c801a40d7c9dcdf526e7891c81b7f  reference/kinetic/checksjoint35/gantrycheck.txt
+streetscheck 90  0  315  f8d970309ebda84d6e25b3aa310ce2b2831ce418365d15ec1b3482f9e7a988a9  reference/kinetic/checksjoint35/streetscheck.txt
+scorecheck.py --conform  0  430  6902c77d28edbb0a57ae5db23e656e7a077aeffa2cc7c08bc3df30bad1eb1be1  reference/kinetic/checksjoint35/scorecheck.txt
+30 completed, all passed

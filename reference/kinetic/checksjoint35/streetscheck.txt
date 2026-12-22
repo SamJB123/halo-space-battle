@@ -1,0 +1,4 @@
+2524 exposures, 93388 moving poses, 1340137 pairs, 19 meshes. Fastest 176.51 m/s (850 @0.039). Reach residual 0.00000. ID gaps 0
+Contact  821   95    21 27.783..27.883 at 171.35 4.48 -122.71
+Contact  847   94     1 26.272..26.272 at 104.43 12.15 -134.58
+Contact  885  921   999 16.950..28.039 at -25.07 4.07 -15.60

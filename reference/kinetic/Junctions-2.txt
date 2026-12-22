@@ -1,0 +1,3 @@
+8053 absolute mean 0.000045, peak 3, RMS 0.007216, PSNR 103.032
+8182 absolute mean 0.001712, peak 6, RMS 0.052748, PSNR 85.753
+Passed 8053 8183

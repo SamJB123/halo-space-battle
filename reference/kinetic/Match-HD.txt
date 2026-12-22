@@ -1,0 +1,17 @@
+HD 7602 unmodified frame pairs or opening samples matched the earlier scan.
+Main animation, frames 1731 through 9329. Black frames 0 identical pairs 0
+1723 to 2339. Picture change at first frame 0.002 and after last 46.172
+2340 to 2598. Picture change at first frame 46.172 and after last 40.093
+5548 to 5817. Picture change at first frame 4.453 and after last 19.495
+5818 to 5952. Picture change at first frame 19.495 and after last 2.753
+5953 to 6057. Picture change at first frame 2.753 and after last 9.552
+6058 to 6282. Picture change at first frame 9.552 and after last 9.327
+6283 to 6462. Picture change at first frame 9.327 and after last 21.347
+8053 to 8183. Picture change at first frame 34.670 and after last 20.672
+Checked 9527 positions in presentation order.
+boarding frames 1820 through 2463, 644 in total. film/29-The-Battle-of-Earth-HD.mp4 against film/29b-The-Boarding.mp4.
+Mean absolute luma difference per image at 432 x 180, median, 99th percentile and peak [0.2864 0.4087 0.4366]
+Frames closer to a neighbour 0 largest improvement 0.0
+launch frames 5800 through 6177, 378 in total. film/29-The-Battle-of-Earth-HD.mp4 against film/29a-The-Catch.mp4.
+Mean absolute luma difference per image at 432 x 180, median, 99th percentile and peak [0.3145 0.4544 0.4725]
+Frames closer to a neighbour 0 largest improvement 0.0

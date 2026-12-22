@@ -1,0 +1,6 @@
+Stalwart L0  28 actuated lids
+Stalwart L1  28 actuated lids
+Marathon L0  32 actuated lids
+Marathon L1  32 actuated lids
+Max rocket radius including fins 0.8832 m, minimum free space 0.5271 m
+120 Hz  1107 openings  87169 samples in motion  971 fire samples  6.615 widths/battle s at 171.70000  0 closed  0 discontinuities

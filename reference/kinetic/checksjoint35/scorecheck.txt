@@ -1,0 +1,6 @@
+Original 151.000 to 178.200, 1305600 stereo frames at 0.77 gain, residual 0
+Original 243.390 to 274.000, 1469280 stereo frames at 0.77 gain, residual 0
+Verified original 49.98 to 178.22 in stereo with only gain changes.
+Cairo 02 at -7868661 samples, 2768640 frames, residual 2.8116496e-08
+Cairo 03 at +5573568 samples, 4751520 frames, residual 4.3403892e-08
+Stereo master length 15258443 limiter and 24-bit residual 1.1897643e-07

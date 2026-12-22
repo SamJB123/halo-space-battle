@@ -1,0 +1,2 @@
+981201 poses. Mesh changes 1065, in frustum 0, both 0, over 34 px 0
+ frame  cut  slot model  LOD     x     y   size both

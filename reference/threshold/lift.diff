@@ -1,0 +1,21 @@
+--- build/threshold/fillet/production/freefall.hpp	2026-12-22 10:16:19
++++ build/threshold/lift/production/freefall.hpp	2026-12-22 12:41:50
+@@ -67,6 +67,18 @@
+     // Join the established path well before the jump and the grip solve.
+     float floating=s(t,233.817f,234.739f);
+     if(floating<1)p.y=.68458f+(p.y-.68458f)*floating;
++    // The charge rises off the pad before it accelerates down the rails.
++    // Follow the first lift at source frame 2523 and ease into the slide.
++    // Both displacements have gone to zero well before the jump.
++    float liftOff=Closing::pilot(Closing::sec(2523));
++    float glide=Closing::pilot(Closing::sec(2555));
++    if(t>liftOff&&t<234.739f){
++        float rise=s(t,liftOff,Closing::pilot(Closing::sec(2534)));
++        float forward=s(t,liftOff,Closing::pilot(Closing::sec(2537)));
++        float follow=s(t,glide,Closing::pilot(Closing::sec(2535)));
++        p.y+=.063f*rise*(1.f-floating);
++        p.z+=.078f*forward*follow;
++    }
+     float run=std::max(t-236.942f,0.f);
+     float meters=6.651f*run+1.65f*sq(run);
+     if(t>=clear)meters=journey(t);

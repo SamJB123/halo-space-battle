@@ -1,0 +1,10 @@
+Push from partition        0.1816 mm ( 4)   0.00013 deg ( 4)  0.000000 grip
+Bar catch                  0.0946 mm (11)   0.00038 deg ( 6)  0.000002 grip
+Transit to hull            0.0000 mm ( 0)   0.00000 deg ( 0)  0.000000 grip
+Inside gallery             0.0001 mm (11)   0.00001 deg ( 9)  0.000000 grip
+Release rail               0.0019 mm (14)   0.00025 deg ( 9)  0.000000 grip
+Kick from warhead          0.0308 mm ( 5)   0.00449 deg ( 3)  0.000000 grip
+Recovery gear              0.0301 mm (13)   0.00373 deg (13)  0.000000 grip
+Recovery centre            0.0315 mm (13)   0.00356 deg (13)  0.000000 grip
+Boots on bridge            0.0242 mm (15)   0.00124 deg (15)  0.000000 grip
+Discontinuities over tolerance 0

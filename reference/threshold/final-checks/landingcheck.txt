@@ -1,0 +1,6 @@
+Thigh 0 peak  2459 degrees/s (t=+0.00167)
+Shin  0 peak  1959 degrees/s (t=+0.00167)
+Thigh 1 peak  1853 degrees/s (t=+0.00167)
+Shin  1 peak  2333 degrees/s (t=+0.00167)
+Camera peak 335.1 m/s^2 (t=-0.49333), deck clearance 1.2597 m, reach residual 0.0000 mm, soles off deck 0.0014 mm
+Knuckle gap during brace 0.0191 mm, penetration -0.0000 mm

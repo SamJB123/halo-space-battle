@@ -1,0 +1,11 @@
+Fast start, no track edits, explicit zero leading samples, 181 end padding
+h264 3840x1608 70.55 Mbps, aac 307 kbps
+All 9527 video timestamps at 1001/30000 s. Maximum keyframe interval 15 frames
+FFmpeg decode
+PCM samples per channel 15258443 absolute peak 0.865289 max difference 0.0241366
+Channel 1 158 windows, lowest correlation 0.9998221 at 308.000s largest delay in samples 0
+Channel 2 158 windows, lowest correlation 0.9997737 at 314.000s largest delay in samples 0
+Native decode
+PCM samples per channel 15258443 absolute peak 0.865288 max difference 0.0241365
+Channel 1 158 windows, lowest correlation 0.9998221 at 308.000s largest delay in samples 0
+Channel 2 158 windows, lowest correlation 0.9997737 at 314.000s largest delay in samples 0

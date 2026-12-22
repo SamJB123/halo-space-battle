@@ -1,0 +1,4 @@
+LOD 0 / 166844 faces, 46 spines, 30 retracted teeth. Max free root 0.000 mm, deepest root 66.15 mm. Deck clearance 0.0000 mm, incidental intersections 0
+LOD 1 / 63168 faces, 46 spines, 30 retracted teeth. Max free root 0.344 mm, deepest root 65.90 mm. Deck clearance 0.0000 mm, incidental intersections 0
+LOD 2 / 63168 faces, 46 spines, 30 retracted teeth. Max free root 0.344 mm, deepest root 65.90 mm. Deck clearance 0.0000 mm, incidental intersections 0
+Failures 0

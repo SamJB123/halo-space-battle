@@ -1,0 +1,33 @@
+--- production/shade.metal	2026-12-22 10:12:47
++++ build/threshold/fillet/production/shade.metal	2026-12-22 11:13:03
+@@ -486,6 +486,30 @@
+             float splatter=fbm(nz,a.local*.951+grain*.316);
+             burn=hotArc*(1.-smoothstep(.047,2.1+splatter*5.3,edge));
+             float amber=pow(1.86*grain,3.)*heat*hotArc;
++            if(age>.146 && age<2.84){
++                // Shortest distance to any part of the three tracks cut so far.
++                // Include the round end of the preceding electrode's travel.
++                // Only the lip heats. Leave the metal in the middle untouched.
++                float ahead=10.80708*min(max(0.,-elapsed),1.-unroll);
++                float d=length(float2(edge,ahead));
++                float initial=smoothstep(.146,.242,age);
++                float haze=1.-smoothstep(.09,1.26+splatter*1.41,d);
++                float scorch=haze*initial*(.66+.34*smoothstep(.21,.72,grain));
++                // Discolouration spreads in from the line of the cut.
++                // The remaining web darkens as it loses its temper.
++                float halo=(1.-smoothstep(.25,4.93+splatter*1.48,d))*initial;
++                float transfer=smoothstep(.26,2.52,age);
++                float oxide=saturate(.79*halo+.57*transfer*(1.-smoothstep(-.77,1.72,edge)));
++                scorch=max(scorch,oxide*(.81+grain*.29));
++                float oldRim=smoothstep(2.52,2.84,age);
++                burn=mix(scorch,burn,oldRim);
++                float lip=initial*exp(-d*3.19);
++                amber=mix(pow(1.86*grain,3.)*lip,amber,oldRim);
++                // Avoid a radial brightness step at each electrode's start point.
++                float pastEnd=1.-unroll;
++                float startWeight=(1.-smoothstep(.0,.063,pastEnd))*(1.-oldRim)*(1.-smoothstep(.91,1.024,travel));
++                fresh=mix(fresh,exp(-travel*6.31),startWeight);
++            }
+             damageGlow=(float3(5.76,.71,.043)*(.052+quenched*(.81+fresh*2.031))+
+                      float3(4.91,3.24,1.87)*fresh*fresh*quenched)*amber;
+             damageGlow+=float3(.94,.119,.011)*burn*quenched*pow(max(0.,splatter*1.19),6.);

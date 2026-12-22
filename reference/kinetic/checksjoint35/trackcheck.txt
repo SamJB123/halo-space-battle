@@ -1,0 +1,1 @@
+2151 paths at 120 Hz. Changes 0, duplicates 0, gaps 0, fast 0, late 0, truncated 0

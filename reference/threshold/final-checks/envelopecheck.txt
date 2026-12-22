@@ -1,0 +1,9 @@
+ket L0, 56408 field and 187442 hull triangles, clearance 9.8699 m, vertices outside 0, intersections 0, field deviation 0.01050 m
+ket L1, 56408 field and 44072 hull triangles, clearance 9.8699 m, vertices outside 0, intersections 0, field deviation 0.01050 m
+ket L2, 56408 field and 11332 hull triangles, clearance 9.8699 m, vertices outside 0, intersections 0, field deviation 0.01050 m
+syfon L0, 69404 field and 268465 hull triangles, clearance 22.6494 m, vertices outside 0, intersections 0, field deviation 0.02900 m
+syfon L1, 69404 field and 65322 hull triangles, clearance 15.7538 m, vertices outside 0, intersections 0, field deviation 0.02900 m
+syfon L2, 69404 field and 16282 hull triangles, clearance 25.7875 m, vertices outside 0, intersections 0, field deviation 0.02900 m
+seraph L0, 25184 field and 6128 hull triangles, clearance 0.2034 m, vertices outside 0, intersections 0, field deviation 0.00025 m
+seraph L1, 25184 field and 2592 hull triangles, clearance 0.2037 m, vertices outside 0, intersections 0, field deviation 0.00025 m
+seraph L2, 25184 field and 1744 hull triangles, clearance 0.2037 m, vertices outside 0, intersections 0, field deviation 0.00025 m

@@ -1,0 +1,3 @@
+1729 absolute mean 0.000000, peak 0, RMS 0.000000, PSNR inf
+2598 absolute mean 0.000000, peak 0, RMS 0.000000, PSNR inf
+Passed 1729 2599

@@ -1,0 +1,4 @@
+5966 different 2893132 / 2869066 bytes
+5972 different 2893738 / 2850822 bytes
+5977 different 2891072 / 2874945 bytes
+5980 different 2890180 / 2874120 bytes

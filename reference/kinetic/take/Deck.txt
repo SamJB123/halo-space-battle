@@ -1,0 +1,16 @@
+max deg/frame chest          5.45 @ 6063.000
+max deg/frame belt           1.77 @ 6063.000
+max deg/frame helmet         6.03 @ 6063.000
+max deg/frame L_shoulder    18.54 @ 6031.000
+max deg/frame L_forearm     10.83 @ 6033.000
+max deg/frame L_hand        11.27 @ 6033.000
+max deg/frame L_thigh        1.73 @ 6062.750
+max deg/frame L_shin         2.78 @ 6057.500
+max deg/frame L_boot         0.51 @ 6063.000
+max deg/frame R_shoulder     1.72 @ 6063.000
+max deg/frame R_forearm      5.00 @ 6063.000
+max deg/frame R_hand         3.64 @ 6063.000
+max deg/frame R_thigh        2.44 @ 6057.750
+max deg/frame R_shin         1.89 @ 6063.000
+max deg/frame R_boot         0.00 @ 0.000
+5900.00 to 6063.00 x4, boot height min 0.1998 mm, push clearance 0.2033 mm, IK 0.0000 mm, grip slip 0.0000 mm, 0 contacts tested, 0 missed, 0 unexpected

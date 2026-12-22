@@ -1,0 +1,7 @@
+prores 3840x1608 674.36 Mbps, pcm_s24le 2304 kbps
+All 9527 video timestamps at 1001/30000 s. Maximum keyframe interval 1 frames
+FFmpeg decode
+PCM samples per channel 15258443 absolute peak 0.864000 max difference 0.0000000
+Native decode
+PCM samples per channel 15258443 absolute peak 0.864000 max difference 0.0000000
+All 9527 ProRes frames identical to the isolated source packets

@@ -1,0 +1,1 @@
+120 sliding leaf positions, 158 payload positions and the jump, 588 sightlines. Contacts 0 0 0 0 0 0

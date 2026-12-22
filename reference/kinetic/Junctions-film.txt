@@ -1,0 +1,6 @@
+film/29-The-Battle-of-Earth-HD.mp4
+casing first 6128 luma [15.32 15.4  15.59 16.25 16.87 17.6  17.88] largest step 0.726
+wing first 6134 luma [22.79 21.73 20.9  20.14 19.53 19.04 18.52 18.27 18.12 17.87] largest step 1.064
+film/29-The-Battle-of-Earth-4K.mp4
+casing first 6128 luma [13.66 13.8  13.94 14.73 15.13 15.77 16.25] largest step 0.795
+wing first 6134 luma [21.3  20.21 19.25 18.45 17.81 17.29 16.83 16.6  16.33 16.13] largest step 1.097
